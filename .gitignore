@@ -1,0 +1,33 @@
+# General
+.DS_Store
+Thumbs.db
+desktop.ini
+.Trash-*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+.venv/
+venv/
+pip-wheel-metadata/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Editor folders
+.vscode/
+.idea/
+
+# OS files
+*.swp
+
+# Logs
+.log
+
+# Other
+*.sqlite3
+*.db

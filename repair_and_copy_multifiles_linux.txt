@@ -1,0 +1,51 @@
+
+Error generado al copiar una carpeta desde Linux Mint hacia un disco duro como usb.
+
+bash
+
+cp -rv ~/Documentos/msi_gf66_files '/media/lmint/Nuevo vol/'
+
+
+Error
+Volume was not properly umounted. Some data may be corrupt. Please run fsck.
+
+
+Solucion
+1. Primero identifica el dispositivo exacto:
+
+bash
+
+lsblk
+
+2. Desmontar el disco:
+
+bash
+
+sudo umount '/media/lmint/Nuevo vol/'
+
+3. Reparar el sistema de archivos exFAT:
+
+bash
+
+sudo fsck.exfat /dev/sdb1
+
+4. Reconectar el disco:
+
+bash
+
+# Desconecta físicamente el USB
+# Espera 5 segundos
+# Vuelve a conectarlo
+
+5. Verificar que se montó bien:
+
+bash
+
+df -h | grep -i nuevo
+ls '/media/lmint/Nuevo vol/'
+
+6. Copiar tu carpeta:
+
+bash
+
+rsync -avh --progress ~/Documentos/msi_gf66_files '/media/lmint/Nuevo vol/'
